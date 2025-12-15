@@ -1,11 +1,11 @@
 package com.example.dragonballapi.ui.navigation
 
 import androidx.compose.ui.Modifier
-import androidx.navigation.navArgument
 import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
-import androidx.navigation.compose.composable
 import androidx.navigation.NavType
+import androidx.navigation.compose.composable
+import androidx.navigation.navArgument
 import com.example.dragonballapi.ui.detail.DragonBallDetailScreen
 import com.example.dragonballapi.ui.detail.PlanetDetailScreen
 import com.example.dragonballapi.ui.list.DragonBallListScreen
@@ -28,21 +28,24 @@ sealed class Route(val route: String) {
     }
 }
 
-// Personajes
+// --- EXTENSION FUNCTIONS PARA EL NAVGRAPH ---
+
+// 1. Lista de Personajes
 fun NavGraphBuilder.dragonBallListDestination(
     modifier: Modifier = Modifier,
-    navController: NavController, // ✅ ahora sí se recibe
+    navController: NavController,
     onNavigateToDetails: (Long) -> Unit
 ) {
     composable(Route.CharacterList.route) {
         DragonBallListScreen(
-            navController = navController, // ✅ se pasa correctamente
+            navController = navController,
             modifier = modifier,
             onShowDetail = onNavigateToDetails
         )
     }
 }
 
+// 2. Detalle de Personajes
 fun NavGraphBuilder.dragonBallDetailDestination(
     modifier: Modifier = Modifier,
     navController: NavController
@@ -55,22 +58,23 @@ fun NavGraphBuilder.dragonBallDetailDestination(
     }
 }
 
-// Planetas
+// 3. Lista de Planetas
 fun NavGraphBuilder.planetListDestination(
     modifier: Modifier = Modifier,
-    navController: NavController, // ✅ se agrega navController
+    navController: NavController,
     onNavigateToDetails: (Long) -> Unit
 ) {
     composable(Route.PlanetList.route) {
         PlanetListScreen(
-            navController = navController, // ✅ se pasa correctamente
+            navController = navController,
             modifier = modifier,
             onShowDetail = onNavigateToDetails
         )
     }
 }
 
-fun NavGraphBuilder.planetDetailNavDestination(
+// 4. Detalle de Planetas
+fun NavGraphBuilder.planetDetailDestination( // Renombrado para consistencia (quitado el 'Nav')
     modifier: Modifier = Modifier,
     navController: NavController
 ) {

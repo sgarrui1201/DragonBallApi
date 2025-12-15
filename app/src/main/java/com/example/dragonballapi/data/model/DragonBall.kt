@@ -9,7 +9,8 @@ data class Character(
     val race: String? = null,
     val gender: String? = null,
     val description: String? = null,
-    val affiliation: String? = null
+    val affiliation: String? = null,
+    val isFavorite: Boolean = false // <--- NUEVO
 )
 
 data class Planet(
@@ -17,5 +18,6 @@ data class Planet(
     val name: String,
     val isDestroyed: Boolean,
     val description: String,
-    val image: String
+    val image: String,
+    val isFavorite: Boolean = false // <--- NUEVO
 )

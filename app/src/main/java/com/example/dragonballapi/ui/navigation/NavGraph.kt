@@ -7,19 +7,11 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.navigation.NavController
-import androidx.navigation.NavType
-import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import androidx.navigation.navArgument
 import com.example.dragonballapi.ui.common.AppTopBar
-import com.example.dragonballapi.ui.detail.DragonBallDetailScreen
-import com.example.dragonballapi.ui.detail.PlanetDetailScreen
-import com.example.dragonballapi.ui.list.DragonBallListScreen
-import com.example.dragonballapi.ui.list.PlanetListScreen
 import com.example.dragonballapi.ui.main.FirstPageScreen
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -33,6 +25,7 @@ fun NavGraph() {
         topBar = { AppTopBar(backStackEntry) }
     ) { innerPadding ->
         val contentModifier = Modifier.padding(innerPadding)
+
         NavHost(navController = navController, startDestination = Route.FirstPage.route) {
 
             // Pantalla inicial con botones
@@ -41,44 +34,33 @@ fun NavGraph() {
             }
 
             // Personajes
-            dragonBallListDestination(contentModifier,navController) { characterId ->
+            dragonBallListDestination(
+                modifier = contentModifier,
+                navController = navController
+            ) { characterId ->
                 navController.navigate(Route.CharacterDetail.createRoute(characterId))
             }
-            dragonBallDetailDestination(contentModifier, navController)
+
+            dragonBallDetailDestination(
+                modifier = contentModifier,
+                navController = navController
+            )
 
             // Planetas
-            planetListNavDestination(contentModifier,navController) { planetId ->
+            planetListDestination( // Corregido: antes llamabas a planetListNavDestination
+                modifier = contentModifier,
+                navController = navController
+            ) { planetId ->
                 navController.navigate(Route.PlanetDetail.createRoute(planetId))
             }
-            planetDetailNavDestination(contentModifier, navController)
+
+            planetDetailDestination( // Corregido: renombrado en route.kt
+                modifier = contentModifier,
+                navController = navController
+            )
         }
     }
 }
 
-
-fun NavGraphBuilder.dragonBallListNavDestination(
-    modifier: Modifier = Modifier,
-    navController: NavController,
-    onNavigateToDetails: (Long) -> Unit
-) {
-    composable(Route.CharacterList.route) {
-        DragonBallListScreen(
-            navController = navController,
-            modifier = modifier,
-            onShowDetail = onNavigateToDetails
-        )
-    }
-}
-fun NavGraphBuilder.planetListNavDestination(
-    modifier: Modifier = Modifier,
-    navController: NavController,
-    onNavigateToDetails: (Long) -> Unit
-) {
-    composable(Route.PlanetList.route) {
-        PlanetListScreen(
-            navController = navController,
-            modifier = modifier,
-            onShowDetail = onNavigateToDetails
-        )
-    }
-}
+// ¡IMPORTANTE! He borrado las funciones que tenías aquí abajo
+// porque ya están definidas en route.kt. Tenerlas duplicadas causa errores.
